@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="left-panel">
+        <h1>🧱 俄罗斯方块</h1>
+
+        <div class="info-card">
+          <div class="info-item">
+            <span class="label">得分</span>
+            <span class="value" id="score">0</span>
+          </div>
+          <div class="info-item">
+            <span class="label">最高分</span>
+            <span class="value highlight" id="highScore">0</span>
+          </div>
+          <div class="info-item">
+            <span class="label">等级</span>
+            <span class="value" id="level">1</span>
+          </div>
+          <div class="info-item">
+            <span class="label">行数</span>
+            <span class="value" id="lines">0</span>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="card-title">下一个</div>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="controls-card">
+          <div class="card-title">操作说明</div>
+          <div class="key-list">
+            <div class="key-item"><kbd>← →</kbd> 移动</div>
+            <div class="key-item"><kbd>↑</kbd> 旋转</div>
+            <div class="key-item"><kbd>↓</kbd> 加速</div>
+            <div class="key-item"><kbd>Space</kbd> 直落</div>
+            <div class="key-item"><kbd>P</kbd> 暂停</div>
+            <div class="key-item"><kbd>R</kbd> 重开</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <canvas id="gameCanvas" width="300" height="600"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-box">
+            <div id="overlayIcon">🧱</div>
+            <h2 id="overlayTitle">俄罗斯方块</h2>
+            <p id="overlayMsg">经典益智游戏，挑战你的极限！</p>
+            <button id="startBtn">开始游戏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 移动端底部控制 -->
+      <div class="mobile-controls">
+        <div class="mobile-row">
+          <button class="m-btn" id="mRotate">↻ 旋转</button>
+        </div>
+        <div class="mobile-row">
+          <button class="m-btn" id="mLeft">◀</button>
+          <button class="m-btn" id="mDown">▼</button>
+          <button class="m-btn" id="mRight">▶</button>
+        </div>
+        <div class="mobile-row">
+          <button class="m-btn wide" id="mDrop">⬇ 直落</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
